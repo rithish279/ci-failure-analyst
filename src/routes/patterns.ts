@@ -7,8 +7,10 @@ export async function patternsRoutes(app: FastifyInstance) {
       prisma.failure.count(),
       prisma.failure.groupBy({
         by: ['category'],
-        _count: { _all: true },
-        orderBy: { _count: { _all: 'desc' } },
+        _count: { category: true },
+        orderBy: {
+          _count: { category: 'desc' },
+        },
         where: { category: { not: null } },
       }),
       prisma.failure.findMany({
@@ -32,10 +34,10 @@ export async function patternsRoutes(app: FastifyInstance) {
     return reply.send({
       totalFailures,
       recurringPatterns: categoryGroups.length,
-      categories: categoryGroups.map((g: { category: string | null; _count: { _all: number } }) => ({
+      categories: categoryGroups.map((g: { category: string | null; _count: { category: number } }) => ({
         name: g.category ?? 'unknown',
-        count: g._count._all,
-      })),
+        count: g._count.category,
+     })),
       topFailingFiles,
     })
   })
