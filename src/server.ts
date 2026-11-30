@@ -1,7 +1,7 @@
+import { env } from './lib/env'
 import Fastify from 'fastify'
-import { webhookRoutes } from './webhook'
-import { patternsRoutes } from './patterns'
-
+import { webhookRoutes } from './routes/webhook'
+import { patternsRoutes } from './routes/patterns'
 
 const app = Fastify({ logger: true })
 
