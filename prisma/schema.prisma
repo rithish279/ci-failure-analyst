@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Failure {
+  id            String    @id @default(cuid())
+  workflowRunId BigInt    @unique
+  workflowName  String
+  repoOwner     String
+  repoName      String
+  branchName    String
+  commitSha     String
+  prNumber      Int?
+  category      String?
+  failingFiles  String[]
+  createdAt     DateTime  @default(now())
+  analysis      Analysis?
+
+  @@index([repoOwner, repoName])
+  @@index([category])
+  @@index([createdAt])
+}
+
+model Analysis {
+  id          String   @id @default(cuid())
+  failureId   String   @unique
+  explanation String
+  suggestion  String
+  model       String
+  createdAt   DateTime @default(now())
+  failure     Failure  @relation(fields: [failureId], references: [id], onDelete: Cascade)
+}
