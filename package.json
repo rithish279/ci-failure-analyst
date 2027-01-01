@@ -20,11 +20,11 @@
     "@google/generative-ai": "^0.24.1",
     "@prisma/client": "^5.22.0",
     "fastify": "^4.28.1",
-    "openai": "^4.67.3"
+    "openai": "^4.67.3",
+    "prisma": "^5.22.0"
   },
   "devDependencies": {
     "@types/node": "^20.17.0",
-    "prisma": "^5.22.0",
     "tsx": "^4.19.2",
     "typescript": "^5.6.3",
     "vitest": "^2.1.4"
